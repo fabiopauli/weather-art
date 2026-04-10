@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Art</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="paper-noise" aria-hidden="true"></div>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Illustrated Forecast Ledger</p>
+        <h1>Weather Art</h1>
+        <p class="hero-copy">
+          A quiet weather report rendered like a Kindle page and a vintage print.
+        </p>
+      </header>
+
+      <section class="search-panel card">
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="city-input">Search city</label>
+          <input id="city-input" name="city" type="text" placeholder="Search a city" autocomplete="off" />
+          <button type="submit">Search</button>
+          <button type="button" id="geo-button" class="geo-button" aria-label="Use my location">📍</button>
+          <button type="button" id="unit-toggle" class="unit-toggle">Switch to °C</button>
+        </form>
+        <p id="status-message" class="status-message">Search for a city to begin.</p>
+      </section>
+
+      <section id="weather-section" class="weather-layout hidden">
+        <article class="weather-card card">
+          <div class="section-heading">
+            <p class="eyebrow">Current Conditions</p>
+            <h2 id="location-name">Location</h2>
+          </div>
+          <div class="current-weather">
+            <div class="temp-block">
+              <div id="current-icon" class="weather-symbol">☀</div>
+              <div>
+                <p id="current-temp" class="current-temp">--°</p>
+                <p id="current-description" class="current-description">Awaiting forecast</p>
+              </div>
+            </div>
+            <dl class="weather-details">
+              <div>
+                <dt>Feels Like</dt>
+                <dd id="feels-like">--°</dd>
+              </div>
+              <div>
+                <dt>Humidity</dt>
+                <dd id="humidity">--%</dd>
+              </div>
+              <div>
+                <dt>Wind</dt>
+                <dd id="wind">-- km/h</dd>
+              </div>
+              <div>
+                <dt>UV Index</dt>
+                <dd id="uv-index">--</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="forecast-card card">
+          <div class="section-heading">
+            <p class="eyebrow">Three-Day Outlook</p>
+            <h2>Forecast</h2>
+          </div>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </article>
+      </section>
+
+      <section id="art-section" class="art-card card hidden">
+        <div class="art-header">
+          <div class="section-heading">
+            <p class="eyebrow">Generated Plate</p>
+            <h2>Weather Illustration</h2>
+          </div>
+          <button id="generate-art-button" type="button">Generate Art</button>
+        </div>
+        <div id="art-loading" class="art-loading hidden" aria-live="polite">
+          <div class="ink-spinner" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <p>Rendering a monochrome plate. This usually takes 10 to 20 seconds.</p>
+        </div>
+        <figure id="art-figure" class="art-figure hidden">
+          <img id="art-image" alt="AI-generated weather illustration" />
+          <figcaption id="art-caption"></figcaption>
+        </figure>
+      </section>
+
+      <footer class="site-footer">
+        Powered by Open-Meteo &amp; NVIDIA FLUX
+      </footer>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
